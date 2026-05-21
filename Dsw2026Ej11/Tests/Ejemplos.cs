@@ -80,6 +80,60 @@ internal class Ejemplos
     //Realizar una llamada a cada método definido en CasoLinq y mostar por consola según corresponda
     public static void EjemploLinq()
     {
+        var Libros = new CasoLinq();
 
+        Console.WriteLine("----Primer Libro de la Lista----");
+        var PrimerLibro = Libros.GetPrimero();
+        Console.WriteLine($"Id: {PrimerLibro.Id} Titulo: {PrimerLibro.Titulo} Precio: {PrimerLibro.Precio:C}");
+
+        Console.WriteLine("----Ultimo Libro de la Lista----");
+        var UltimoLibro = Libros.GetUltimo();
+        Console.WriteLine($"Id: {UltimoLibro.Id} Titulo: {UltimoLibro.Titulo} Precio: {UltimoLibro.Precio:C}");
+    
+        Console.WriteLine("----Suma de Precios----");
+        var precios = Libros.GetTotalPrecios();
+        Console.WriteLine(precios.ToString("C"));
+
+        Console.WriteLine("----Precio Promedio----");
+        var promedio = Libros.GetPromedioPrecios();
+        Console.WriteLine(promedio.ToString("C"));
+
+        Console.WriteLine("----Libros con ID > 15----");
+        var Id15 = Libros.GetListById();
+        foreach (var libro in Id15)
+        {
+            Console.WriteLine($"Id: {libro.Id} Titulo: {libro.Titulo} Precio: {libro.Precio:C}");
+        }
+
+        Console.WriteLine("----Lista de Libros----");
+        var lista = Libros.GetLibros();
+        foreach(string libro in lista)
+        {
+            Console.WriteLine(libro);
+        }
+
+        Console.WriteLine("----Libro Mas Caro----");
+        var LibroCaro = Libros.GetMayorPrecio();
+        Console.WriteLine($"Id: {LibroCaro.Id} Titulo: {LibroCaro.Titulo} Precio: {LibroCaro.Precio:C}");
+
+        Console.WriteLine("----Libro Mas Barato----");
+        var Barato = Libros.GetMenorPrecio();
+        Console.WriteLine($"Id: {Barato.Id} Titulo: {Barato.Titulo} Precio: {Barato.Precio:C}");
+
+        Console.WriteLine("----Libros Mas Caros Que Promedio----");
+        var libros_caros = Libros.GetMayorPromedio();
+        foreach(var libro in libros_caros)
+        {
+            Console.WriteLine($"Id: {libro.Id} Titulo: {libro.Titulo} Precio: {libro.Precio:C}");
+        }
+
+        Console.WriteLine("----Recorrido Descendente----");
+        var descendente = Libros.GetOrdenDescendente();
+        foreach(var libro in descendente)
+        {
+            Console.WriteLine($"Titulo: {libro.Titulo} Id: {libro.Id} Precio: {libro.Precio:C}");
+        }
+        }
+    
     }
-}
+
