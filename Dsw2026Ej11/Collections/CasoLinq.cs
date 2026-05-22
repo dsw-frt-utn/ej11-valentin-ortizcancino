@@ -19,6 +19,7 @@ using Dsw2026Ej11.Domain;
 public class CasoLinq
 {
     private List<Libro> ListaLibros = Libro.CrearLista();
+    
     public Libro GetPrimero()
     {
         var primero = ListaLibros.First();
