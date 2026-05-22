@@ -19,6 +19,7 @@ using Dsw2026Ej11.Domain;
 public class CasoLinq
 {
     private List<Libro> ListaLibros = Libro.CrearLista();
+    
     public Libro GetPrimero()
     {
         var primero = ListaLibros.First();
@@ -32,113 +33,51 @@ public class CasoLinq
     }
 
 
-    public long GetTotalPrecios()
+    public decimal GetTotalPrecios()
     {
-        long total=0;
-        var precios = from libro in ListaLibros
-                      select libro.Precio;
-
-        foreach (int precio in precios)
-        {
-            total += precio;
-        }
+        var total = ListaLibros.Sum(libro => libro.Precio);
         return total;
     }
 
     public decimal GetPromedioPrecios()
     {
-        int libros = ListaLibros.Count();
-        decimal prom = GetTotalPrecios() / libros;
+        var prom = ListaLibros.Average(libro => libro.Precio);
         return prom;
     }
 
     public List<Libro> GetListById()
     {
-        var lista = new List<Libro>();
-        var libros = from libro in ListaLibros
-                     where (libro.Id > 15)
-                     select libro;
-        foreach (var libro in libros)
-        {
-            lista.Add(libro);
-        }
-        return lista;
+        var libros = ListaLibros.Where(libro => libro.Id > 15).ToList();
+        return libros;
     }
 
     public List<string> GetLibros()
     {
-        var lista = new List<string>();
-        var libros = from libro in ListaLibros
-                     select libro;
-        foreach(var libro in libros)
-        {
-            string nombre = libro.Titulo;
-            string precio = libro.Precio.ToString("C");
-            string lib = nombre + " " + precio;
-            lista.Add(lib); 
-        }
-        return lista;
+        var libros = ListaLibros.Select(libro => $"Titulo: {libro.Titulo} -- Precio: {libro.Precio:C}").ToList();
+        return libros;
     }
 
     public Libro GetMayorPrecio()
     {
-        Libro MasCaro = new Libro(0, "titulo", 0);
-        decimal mayor_precio = MasCaro.Precio;
-        var libros = from libro in ListaLibros
-                     select libro;
-        foreach(var libro in libros)
-        {
-            if(libro.Precio > mayor_precio)
-            {
-                MasCaro = libro;
-            }
-        }
+        var MasCaro = ListaLibros.OrderByDescending(libro => libro.Precio).First();
         return MasCaro;
     }
 
     public Libro GetMenorPrecio()
     {
-        Libro MasCaro = GetMayorPrecio();
-        Libro MasBarato = MasCaro;
-        decimal menor_precio = MasCaro.Precio;
-        var libros = from libro in ListaLibros
-                     select libro;
-        foreach(var libro in libros)
-        {
-            if(libro.Precio < menor_precio)
-            {
-                MasBarato = libro;
-            }
-        }
+        Libro MasBarato = ListaLibros.OrderBy(libro => libro.Precio).First();
         return MasBarato;
     }
 
     public List<Libro> GetMayorPromedio()
     {
-        var LibrosCaros = new List<Libro>();
-        var precio_promedio = GetPromedioPrecios();
-        var libros = from libro in ListaLibros
-                     select libro;
-        foreach(var libro in libros)
-        {
-            if (libro.Precio > precio_promedio)
-            {
-                LibrosCaros.Add(libro);
-            }
-        }
-        return LibrosCaros;
+        var libros = ListaLibros.Where(libro => libro.Precio > GetPromedioPrecios()).ToList();
+        return libros;
     }
 
     public List<Libro> GetOrdenDescendente()
     {
-        var ListaOrdenada = new List<Libro>();
-        var libros = from libro in ListaLibros
-                     orderby libro.Titulo
-                     select libro;
-        foreach(var libro in libros)
-        {
-            ListaOrdenada.Add(libro);
-        }
+        var ListaOrdenada = ListaLibros.OrderByDescending(libro => libro.Titulo).ToList();
         return ListaOrdenada;
     }
 }
